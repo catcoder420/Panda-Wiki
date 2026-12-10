@@ -1,0 +1,70 @@
+/*Gestaltung des Headers*/
+header {
+  grid-area: h;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  background-color: #315c3c;
+  padding-left: 45px;
+
+}
+/*Gestaltung der Navigation*/
+nav {
+  grid-area: n;
+  height: 80px;
+  display:flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #315c3c;
+  padding: 0px 50px;
+}
+
+/*Gestaltung der Überschrift*/
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+/*Gestaltung von den Hyperlinks der Navigation mit Hover*/
+.nav-link {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    transition: 0.4s ease;
+}
+
+.nav-link:hover {
+    color: white;
+    transform: translateY(-2px);
+}
+
+/*Media Query fürs Handy*/
+@media (max-width: 40em) {
+    header {
+        height: auto;
+        padding: 18px 10px;
+        justify-content: center;
+    }
+
+    .title {
+        font-size: 1.7rem;
+    }
+
+    nav {
+        height: auto;
+        padding: 15px 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 5px;
+    }
+
+}
+

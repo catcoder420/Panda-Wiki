@@ -1,0 +1,194 @@
+/*Gestaltung des Header Teils und Main Teil der Homepage inklusive Media Query füs Handy
+Die Website ist im Grid Layout mit 4 Spalten aufgebaut*/
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:    
+        "h h h h"
+        "n n n n"
+        "m m m m"
+        "f f f f";
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    grid-area: h;
+    background-color: #315c3c;
+    text-align: center;
+    padding: 30px 25px;
+
+    color: #FFFFFF;
+}
+
+.title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.subtitle  {
+  font-size: 1.1rem;
+}
+
+nav {
+    grid-area: n;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+
+    background-color: #FFFFFF;
+}
+
+.nav-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #315c3c;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 25px;
+    text-align: center;
+    transition: 0.4s ease;
+}
+
+.nav-link:hover {
+    background-color: #315c3c;
+    color: white;
+}
+
+main {
+    grid-area: m;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+
+    padding: 25px 50px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.text {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.text h2 {
+    font-size: 2rem;
+}
+
+.text h3 {
+    font-size: 1.2rem;
+    margin: 20px 0px;
+}
+
+
+.discover-pandas {
+    display: inline-block;
+    width: 200px;
+    height: 50px;
+    background-color: #315c3c;
+    color: #ffffff;
+    border-radius: 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    line-height: 50px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.discover-pandas:hover {
+    box-shadow: rgba(100, 100, 111, 0.3) 0px 7px  29px 0px;
+}
+
+
+
+@media (max-width: 40em) {
+
+    body {
+        min-height: 100dvh;
+        width: 100%;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "h"
+            "n"
+            "m"
+            "f";
+    }
+
+    header {
+        padding: 22px 12px;
+    }
+
+    .title {
+        font-size: 2rem;
+        letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 8px;
+    }
+
+    .nav-link {
+        padding: 9px 13px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 20px 15px;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: auto;
+        max-height: 350px;
+        object-fit: cover;
+    }
+
+    .text {
+        align-items: center;
+        text-align: center;
+    }
+
+    .text h2 {
+        font-size: 1.6rem;
+    }
+
+    .text h3 {
+        font-size: 1.05rem;
+        margin: 15px 0;
+    }
+
+    .discover-pandas {
+        width: 100%;
+        max-width: 250px;
+        min-height: 48px;
+    }
+}
+
+

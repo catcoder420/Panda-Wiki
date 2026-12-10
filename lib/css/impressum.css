@@ -1,0 +1,96 @@
+/*Gestaltung des Main Teils des Impressum Header und Footer sind von der jeweiligen .css mit dessen Namen
+gemacht worden */
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:    
+        "h n n n"
+        "m m m m"
+        "f f f f";
+    
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+
+main {
+    grid-area: m;
+    padding: 50px 25px;
+
+}
+
+main h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+section {
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+section p {
+    font-size: 1.1rem
+}
+
+section a {
+    text-decoration: none;
+    color:black;
+}
+
+section a:hover {
+    text-decoration: underline;
+}
+
+
+
+@media (max-width: 40em) {
+
+    body {
+        min-height: 100dvh;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "h"
+            "n"
+            "m"
+            "f";
+    }
+
+    main {
+        padding: 25px 18px;
+    }
+
+    main h1 {
+        font-size: 1.7rem;
+        margin-bottom: 20px;
+    }
+
+    section {
+        margin-bottom: 20px;
+    }
+
+    section h2 {
+        font-size: 1.35rem;
+    }
+
+    section p {
+        font-size: 1rem;
+    }
+
+}
+

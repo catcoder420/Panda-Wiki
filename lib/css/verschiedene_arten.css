@@ -1,0 +1,152 @@
+/*Gestaltung des Main Teils von der Verschiedene Arten Website  Header und Footer sind von der jeweiligen .css mit dessen Namen
+gemacht worden
+Die Bild im Main wurden in einem Grid Layout angeordent 1fr 1fr und Das Overlay wird nur beim Hovern sichtbar bei
+Mobile ist es immer sichtbar das es auf Mobile grundsätzlich keine Hover möglichkeit gibt.*/
+
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:    
+        "h n n n"
+        "m m m m"
+        "f f f f";
+
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+main {
+    grid-area: m;
+    padding: 50px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px
+}
+
+.image-container {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    display:block;
+    border-radius: 10px;
+
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transition: 0.4s;
+    border-radius: 10px;
+}
+
+.image-container:hover .overlay {
+    opacity: 1;
+}
+
+
+@media (max-width: 40em) {
+
+    body {
+        min-height: 100dvh;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "h"
+            "n"
+            "m"
+            "f";
+    }
+
+    header {
+        height: auto;
+        padding: 18px 10px;
+        justify-content: center;
+    }
+
+    .title {
+        font-size: 1.7rem;
+    }
+
+    nav {
+        height: auto;
+        padding: 15px 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 5px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 20px 15px;
+    }
+
+    .image-container {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+
+    .overlay {
+        opacity: 1;
+        padding: 12px;
+        justify-content: center;
+    }
+
+    .overlay h2 {
+        font-size: 1.2rem;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .overlay ul {
+        padding-left: 20px;
+        font-size: 0.8rem;
+    }
+
+    .overlay li {
+        margin-bottom: 5px;
+    }
+
+    footer {
+        padding: 18px 12px;
+        font-size: 0.8rem;
+    }
+}
+

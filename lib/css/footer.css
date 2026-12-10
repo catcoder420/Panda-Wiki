@@ -1,0 +1,30 @@
+/*Gestaltung des Footer*/
+footer {
+    grid-area: f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #315c3c;
+    color: #ffffff;
+    padding: 25px;
+    font-size: 0.9rem;
+}
+
+/*Gestaltung des Hyperlinks im Footer mit Hover*/
+.footer-link {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
+/*Media Query fürs Handy*/
+@media (max-width: 40em) {
+    footer {
+      padding: 18px;
+      font-size: 0.8rem;
+    }
+}
+
